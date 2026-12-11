@@ -51,6 +51,7 @@ static void merge_stacks(Stack *s, Stack *left, Stack *right) {
     }
 }
 
+
 //сортировка слиянием
 void merge_sort(Stack *s) {
     if (is_empty(s)) return;

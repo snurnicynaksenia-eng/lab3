@@ -25,6 +25,5 @@ int main(void) {
         fclose(f);
         printf("Создан файл: %s (%d элементов)\n", filename, sizes[i]);
     }
-
     return 0;
 }
