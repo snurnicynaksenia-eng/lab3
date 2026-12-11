@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void) {
+    int sizes[] = {500, 1000, 2500, 5000, 7500, 10000, 15000};
+    int num_files = 7;
+
+    srand((unsigned int)time(NULL));
+
+    for (int i = 0; i < num_files; i++) {
+        char filename[64];
+        sprintf(filename, "test_%d.txt", sizes[i]);
+
+        FILE *f = fopen(filename, "w");
+        if (f == NULL) {
+            printf("Ошибка создания файла %s\n", filename);
+            return 1;
+        }
+
+        for (int j = 0; j < sizes[i]; j++) {
+            fprintf(f, "%d ", (rand() % 20001) - 10000);
+        }
+
+        fclose(f);
+        printf("Создан файл: %s (%d элементов)\n", filename, sizes[i]);
+    }
+
+    return 0;
+}
