@@ -3,8 +3,9 @@
 #include <time.h>
 
 int main(void) {
-    int sizes[] = {500, 1000, 2500, 5000, 7500, 10000, 15000};
-    int num_files = 7;
+    // 10 размеров до 300 000 элементов
+    int sizes[] = {500, 1000, 5000, 15000, 30000, 50000, 100000, 150000, 200000, 300000};
+    int num_files = 10;
 
     srand((unsigned int)time(NULL));
 
@@ -25,5 +26,6 @@ int main(void) {
         fclose(f);
         printf("Создан файл: %s (%d элементов)\n", filename, sizes[i]);
     }
+
     return 0;
 }

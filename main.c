@@ -9,19 +9,19 @@
 #include "timer.h"
 
 int main(int argc, char *argv[]) {
-    //запуск с аргументом --file <имя_файла>
+ 
     if (argc == 3 && strcmp(argv[1], "--file") == 0) {
         print_file_history(argv[2]);
         return 0;
     }
 
-    //запуск с аргументом --bench 
     if (argc == 2 && strcmp(argv[1], "--bench") == 0) {
-        int sizes[] = {500, 1000, 2500, 5000, 7500, 10000, 15000};
-        int num_files = 7;
+        int sizes[] = {500, 1000, 5000, 15000, 30000, 50000, 100000, 150000, 200000, 300000};
+        int num_files = 10;
 
         printf("Элементов\tПрямое включение (сек)\tСлиянием (сек)\n");
         printf("----------------------------------------------------------\n");
+        fflush(stdout);
 
         for (int i = 0; i < num_files; i++) {
             char filename[64];
@@ -50,6 +50,7 @@ int main(int argc, char *argv[]) {
                    sizes[i],
                    get_time_sec(t1_start, t1_end),
                    get_time_sec(t2_start, t2_end));
+            fflush(stdout);
 
             clear(&s1);
             clear(&s2);
@@ -57,7 +58,7 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
-    //режим с вводом с клавиатуры
+
     char answer[16];
     while (1) {
         Stack s;
