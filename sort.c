@@ -7,9 +7,9 @@ void insertion_sort(Stack *s) {
     init(&sorted);
 
     while (!is_empty(s)) {
-        int curr = pop(s);
+        int curr = pop(s).data;
         while (!is_empty(&sorted)) {
-            int top_val = pop(&sorted);
+            int top_val = pop(&sorted).data;
             if (top_val > curr) {
                 push(s, top_val);
             } else {
@@ -21,7 +21,7 @@ void insertion_sort(Stack *s) {
     }
 
     while (!is_empty(&sorted)) {
-        push(s, pop(&sorted));
+        push(s, pop(&sorted).data);
     }
 }
 
@@ -33,11 +33,11 @@ static void merge_stacks(Stack *s, Stack *left, Stack *right) {
     int l_val = 0, r_val = 0;
 
     if (!is_empty(left)) {
-        l_val = pop(left);
+        l_val = pop(left).data;
         has_l = 1;
     }
     if (!is_empty(right)) {
-        r_val = pop(right);
+        r_val = pop(right).data;
         has_r = 1;
     }
 
@@ -45,14 +45,14 @@ static void merge_stacks(Stack *s, Stack *left, Stack *right) {
         if (l_val <= r_val) {
             push(&temp, l_val);
             if (!is_empty(left)) {
-                l_val = pop(left);
+                l_val = pop(left).data;
             } else {
                 has_l = 0;
             }
         } else {
             push(&temp, r_val);
             if (!is_empty(right)) {
-                r_val = pop(right);
+                r_val = pop(right).data;
             } else {
                 has_r = 0;
             }
@@ -62,7 +62,7 @@ static void merge_stacks(Stack *s, Stack *left, Stack *right) {
     while (has_l) {
         push(&temp, l_val);
         if (!is_empty(left)) {
-            l_val = pop(left);
+            l_val = pop(left).data;
         } else {
             has_l = 0;
         }
@@ -71,14 +71,14 @@ static void merge_stacks(Stack *s, Stack *left, Stack *right) {
     while (has_r) {
         push(&temp, r_val);
         if (!is_empty(right)) {
-            r_val = pop(right);
+            r_val = pop(right).data;
         } else {
             has_r = 0;
         }
     }
 
     while (!is_empty(&temp)) {
-        push(s, pop(&temp));
+        push(s, pop(&temp).data);
     }
 }
 
@@ -87,7 +87,7 @@ static void merge_stacks(Stack *s, Stack *left, Stack *right) {
 void merge_sort(Stack *s) {
     if (is_empty(s)) return;
 
-    int first = pop(s);
+    int first = pop(s).data;
     if (is_empty(s)) {
         push(s, first);
         return;
@@ -100,7 +100,7 @@ void merge_sort(Stack *s) {
 
     int toggle = 0;
     while (!is_empty(s)) {
-        int val = pop(s);
+        int val = pop(s).data;
         if (toggle == 0) {
             push(&left, val);
         } else {

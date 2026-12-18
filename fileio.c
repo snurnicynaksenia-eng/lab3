@@ -12,7 +12,7 @@ void save_stack(Stack *s, const char *filename, const char *mode) {
     init(&temp);
 
      while (!is_empty(s)) {
-        int val = pop(s);
+        int val = pop(s).data;
         fprintf(f, "%d ", val);
         push(&temp, val);
     }
@@ -20,7 +20,7 @@ void save_stack(Stack *s, const char *filename, const char *mode) {
     fclose(f);
 
     while (!is_empty(&temp)) {
-        push(s, pop(&temp));
+        push(s, pop(&temp).data);
     }
 }
 

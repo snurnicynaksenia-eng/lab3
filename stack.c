@@ -10,19 +10,29 @@ int is_empty(const Stack *s) {
     return s->top == NULL;
 }
 
-void push(Stack *s, int value) {
+Node push(Stack *s, int value) {
     Node *new_node = malloc(sizeof(Node));
+    if (new_node == NULL) {
+        perror("malloc");
+        exit(EXIT_FAILURE);
+    }
     new_node->data = value;
     new_node->next = s->top;
     s->top = new_node;
+    return *new_node;
 }
 
-int pop(Stack *s) {
-    Node *temp = s->top;                                    
-    int value = temp->data;                              
-    s->top = temp->next;                                    
-    free(temp);  
-    return value;                                             
+Node pop(Stack *s) {
+    if (is_empty(s)) {
+        fprintf(stderr, "Cannot pop an empty stack\n");
+        exit(EXIT_FAILURE);
+    }
+    Node *temp = s->top;
+    Node node = *temp;
+    s->top = temp->next;
+    node.next = NULL;
+    free(temp);
+    return node;
 }
 
 void clear(Stack *s) {
@@ -36,13 +46,13 @@ void print_stack(Stack *s) {
     init(&temp);
 
     while (!is_empty(s)) {
-        int val = pop(s);
+        int val = pop(s).data;
         printf("%d ", val);
         push(&temp, val);
     }
     printf("\n");
 
     while (!is_empty(&temp)) {
-        push(s, pop(&temp));
+        push(s, pop(&temp).data);
     }
 }
