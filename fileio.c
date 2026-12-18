@@ -7,13 +7,21 @@ void save_stack(Stack *s, const char *filename, const char *mode) {
         printf("Ошибка открытия файла!\n");
         return;
     }
-    Node *p = s->top;
-    while (p != NULL) {
-        fprintf(f, "%d ", p->data);
-        p = p->next;
+
+    Stack temp;
+    init(&temp);
+
+     while (!is_empty(s)) {
+        int val = pop(s);
+        fprintf(f, "%d ", val);
+        push(&temp, val);
     }
     fprintf(f, "\n");
     fclose(f);
+
+    while (!is_empty(&temp)) {
+        push(s, pop(&temp));
+    }
 }
 
 void print_file_history(const char *filename) {

@@ -17,31 +17,32 @@ void push(Stack *s, int value) {
     s->top = new_node;
 }
 
-int pop(Stack *s, int *value) {
-    if (is_empty(s)) return 0;
-    Node *temp = s->top;
-    *value = temp->data;
-    s->top = temp->next;
-    free(temp);
-    return 1;
-}
-
-int peek(const Stack *s, int *value) {
-    if (is_empty(s)) return 0;
-    *value = s->top->data;
-    return 1;
+int pop(Stack *s) {
+    Node *temp = s->top;                                    
+    int value = temp->data;                              
+    s->top = temp->next;                                    
+    free(temp);  
+    return value;                                             
 }
 
 void clear(Stack *s) {
-    int x;
-    while (pop(s, &x));
+    while (!is_empty(s)) {                            
+        pop(s);         
+    }
 }
 
 void print_stack(Stack *s) {
-    Node *p = s->top;
-    while (p != NULL) {
-        printf("%d ", p->data);
-        p = p->next;
+    Stack temp;
+    init(&temp);
+
+    while (!is_empty(s)) {
+        int val = pop(s);
+        printf("%d ", val);
+        push(&temp, val);
     }
     printf("\n");
+
+    while (!is_empty(&temp)) {
+        push(s, pop(&temp));
+    }
 }
