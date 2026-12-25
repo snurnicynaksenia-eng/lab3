@@ -31,7 +31,7 @@ void clear(Stack *s) {
     while (!is_empty(s)) {                            
         pop(s);         
     }
-}
+} 
 
 void print_stack(Stack *s) {
     Stack temp;

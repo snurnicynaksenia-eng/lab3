@@ -21,7 +21,6 @@ int main(int argc, char *argv[]) {
 
         printf("Элементов\tПрямое включение (сек)\tСлиянием (сек)\n");
         printf("----------------------------------------------------------\n");
-        fflush(stdout);
 
         for (int i = 0; i < num_files; i++) {
             char filename[64];
