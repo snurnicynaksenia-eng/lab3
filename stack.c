@@ -12,10 +12,6 @@ int is_empty(const Stack *s) {
 
 Node push(Stack *s, int value) {
     Node *new_node = malloc(sizeof(Node));
-    if (new_node == NULL) {
-        perror("malloc");
-        exit(EXIT_FAILURE);
-    }
     new_node->data = value;
     new_node->next = s->top;
     s->top = new_node;
@@ -23,10 +19,6 @@ Node push(Stack *s, int value) {
 }
 
 Node pop(Stack *s) {
-    if (is_empty(s)) {
-        fprintf(stderr, "Cannot pop an empty stack\n");
-        exit(EXIT_FAILURE);
-    }
     Node *temp = s->top;
     Node node = *temp;
     s->top = temp->next;
